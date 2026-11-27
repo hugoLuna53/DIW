@@ -154,6 +154,8 @@
         echo "<button><a href='RellenaPerfil.php'>Rellenar su perfil</a></button>";
         echo "</br>";
         echo "<button><a href='Ajustes.php'>Ajustes</a></button>";
+        echo "</br>";
+        echo "<button><a href='ListarUsuarios.php'>Listar usuarios</a></button>";
         echo "</h1>";
     }
     

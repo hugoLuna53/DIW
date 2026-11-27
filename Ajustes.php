@@ -89,15 +89,16 @@ session_start();
     echo "<h1>Listado de usuarios</h1>";
     echo "<table border='1' cellpadding='5'>";
     echo "<tr>
-          
+            <th>Borrar</th>
             <th>Foto</th>
             <th>Nombre</th>
             <th>Apellidos</th>
             <th>Email</th>
             <th>Perfil</th>
+            <th>Modifica perfil</th>
           </tr>";
 
-    
+    echo "<form action='Borrado.php' method='post'>";
     while($usuario = mysqli_fetch_assoc($consulta)){
     echo "<tr>";
     $nombre = $usuario['nombre'];
@@ -111,6 +112,8 @@ session_start();
     }
  
     else {
+        
+        echo "<td><input type='checkbox' name='borrado[]' value='$emailUsuario'></td>";
         echo "<td><img src= $ruta width=100px></td>";
         echo "<td>".$nombre."</td>";
         echo "<td>".$apellido."</td>";
@@ -124,7 +127,11 @@ session_start();
 
 
     }
+    
     echo "</table>";
+    echo "<input type='submit' value='Borrar'>";
+    echo "</form>";
+    echo "<br>";
     echo "<a href='perfilAdmin.php'>Volver a tu pagina personal</a>";
 
 
