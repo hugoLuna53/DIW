@@ -57,6 +57,7 @@
         border: none;
         border-radius: 5px;
         cursor: pointer;
+        color: white;
     }
 
     button:hover {
@@ -95,6 +96,7 @@ session_start();
             <th>Apellidos</th>
             <th>Email</th>
             <th>Perfil</th>
+            <th>Bloqueado</th>
             <th>Modifica perfil</th>
           </tr>";
 
@@ -106,21 +108,46 @@ session_start();
     $emailUsuario = $usuario['email'];
     $perfil = $usuario['Perfil'];
     $foto = $usuario['foto'];
+    $borrado = $usuario['Bloqueado'];
     $ruta = "imagenes/".$foto;
     if($perfil === "Admin"){
 
     }
  
     else {
+        $borra = $_GET['borra']??'';
+        if($borra == ''||$borra == null){
         
         echo "<td><input type='checkbox' name='borrado[]' value='$emailUsuario'></td>";
         echo "<td><img src= $ruta width=100px></td>";
         echo "<td>".$nombre."</td>";
         echo "<td>".$apellido."</td>";
         echo "<td>".$emailUsuario."</td>";
+        if($borrado == 1){
+            echo "<td>"."Bloqueado"."</td>";
+        }
+        else {
+            echo "<td>"."No bloqueado"."</td>";
+        }
         echo "<td>".$perfil."</td>";
         echo "<td><button><a href='CambiarPerfil.php?email=$emailUsuario'>Cambiar su perfil</a></button></td>";
-
+        }
+        else {
+             echo "<td><input type='checkbox' name='borrado[]' value='$emailUsuario' checked></td>";
+        echo "<td><img src= $ruta width=100px></td>";
+        echo "<td>".$nombre."</td>";
+        echo "<td>".$apellido."</td>";
+        echo "<td>".$emailUsuario."</td>";
+        if($borrado == 1){
+            echo "<td>"."Bloqueado"."</td>";
+        }
+        else {
+            echo "<td>"."No bloqueado"."</td>";
+        }
+         
+        echo "<td>".$perfil."</td>";
+        echo "<td><button><a href='CambiarPerfil.php?email=$emailUsuario'>Cambiar su perfil</a></button></td>";
+        }
     }
 
     echo "</tr>";
@@ -132,6 +159,9 @@ session_start();
     echo "<input type='submit' value='Borrar'>";
     echo "</form>";
     echo "<br>";
+    echo "<form action='Ajustes.php' method='get'>";
+    echo "<button type='submit' name='borra' value='1'>Borrar a todos</button>";
+    echo "</form>";
     echo "<a href='perfilAdmin.php'>Volver a tu pagina personal</a>";
 
 

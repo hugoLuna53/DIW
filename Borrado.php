@@ -21,7 +21,7 @@ if(!empty($_POST["borrado"])){
 
     for($x=0;$x < count($emailsBorrar);$x++){
         $email = $emailsBorrar[$x];
-    $sql = "DELETE FROM usuarios WHERE email = '$email'";
+    $sql = "UPDATE usuarios SET Bloqueado = true WHERE email = '$email'";
     $consulta = mysqli_query($conexion,$sql);
     echo "<h1>Usuario con email: " . $email . " borrado</h1>";
 
